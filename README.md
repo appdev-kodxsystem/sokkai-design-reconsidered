@@ -1,21 +1,24 @@
 # Sokkai · Design reconsidered
 
-Interactive prototype of the Sokkai app in five colour themes from Figma: Lavender, Mint, Rose, Terracotta and Indigo.
+Interactive prototype of the Sokkai app, with 13 colour themes, 5 type options and 2 icon sets.
 
-Open `index.html` to tap through the app inside a phone frame, or switch to "All screens" to see every screen grouped by flow. Switching theme keeps you on the same screen.
+Open `index.html` to tap through the app inside a phone frame, or switch to "All screens" to see every screen grouped by flow. Switching theme, type or icons keeps you on the same screen, and your choices are remembered.
 
-## What's new in this version
+## What's in this version
 
-- **Bubble logo** on the splash, welcome, sign-in, Health cycle and Brand page, and as the app icon
-- **Five Figma colour themes** replacing the earlier Pine, Plum, Midnight, Bordeaux and Cocoa schemes
-- **Simple Today variations** (rings, list and bloom) for Mood, Move and Nourish
-- **Real photos** for workouts, meals and mood across Move, Library, Nourish, Meal plan, Recipe, Today and Kai
-- **Workout player** with an exercise video area, captions and full-screen buttons, a scrubber and a next-move preview
-- **Updated icons** for Move (petal on waves) and Health (heart with petal)
+- **Colour themes (13):** the five Figma themes (Lavender, Mint, Rose, Terracotta, Indigo), five softer versions (Soft lilac, Sage, Blush, Clay, Dusk) and three new directions (Lagoon, Plum and peach, Olive grove)
+- **Type options (5):** Jost (current), DM Sans, Plus Jakarta Sans, Fraunces + Figtree and Nunito
+- **Icons switch:** the botanical icon set or the Sokkai app icon set
+- **Home A · Today:** the client's agreed Today page, with Mood, Move and Nourish cards, plus the after-check-in state and the full daily check-in
+- **Home B · Your week:** a week view with a day strip, Kai score and "For you today"
+- **Bottom bar and Kai:** the client's Move, Nourish and Health icons, the leaf Today icon from the Icon kit, and the client's Kai blob
+- **Logos:** the Sokkai bubble logo on the splash, Welcome, Health cycle and Brand page; the flower stays in the corner of Sign in and Create account
+- **Welcome button:** "Start feeling your best"
+- **Real photos** for workouts, meals and mood, and a **workout player** with an exercise video area
 
 ## Structure
 
-- `index.html`: prototype shell, screen list and theme switcher
+- `index.html`: prototype shell, screen list and the theme, type and icon switchers
 - `screens/`: one HTML file per screen per theme, for example `Today-lavender.html`
 - `img/`: photos used by the screens
 

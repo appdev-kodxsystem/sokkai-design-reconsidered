@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sokkai · Botanical concept</title>
-<meta name="claude:search" content="Interactive tap-through prototype of a cycle-tracking wellness app shown inside a phone frame. Switch between five colour schemes and browse every screen, from splash and setup to daily log, workouts, meals and settings. Also a gallery view of all screens plus brand and icon kit pages.">
-<meta name="description" content="Sokkai · Botanical concept. Interactive prototype in five colour themes, designed in Figma and converted to HTML for richer interactivity.">
+<meta name="claude:search" content="Interactive tap-through prototype of a cycle-tracking wellness app shown inside a phone frame. Switch between thirteen colour schemes and browse every screen, from splash and setup to daily log, workouts, meals and settings. Also a gallery view of all screens plus brand and icon kit pages.">
+<meta name="description" content="Sokkai · Botanical concept. Interactive prototype in thirteen colour themes and five typefaces, designed in Figma and converted to HTML for richer interactivity.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700&family=Plus+Jakarta+Sans:wght@300..700&family=Fraunces:opsz,wght@9..144,300..600&family=Figtree:wght@300..700&family=Nunito:wght@300..800&display=swap">
 <style>
 :root{--a:#6B4E8F;--bg:#F1EFF3;--ink:#251E33;--mu:#6A6182;--ln:#DDD8E3;--card:#FBFAFC}
 *{box-sizing:border-box}
@@ -18,13 +19,19 @@ header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:28px
 .brand{display:flex;align-items:baseline;gap:12px;white-space:nowrap}
 .brand b{font-weight:500;font-size:22px;letter-spacing:-.01em;color:var(--a);transition:color .6s}
 .brand span{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mu);font-weight:500}
-.pals{display:flex;gap:6px;margin-left:auto;align-items:center}
-.pal{display:flex;align-items:center;gap:8px;padding:7px 12px 7px 8px;border-radius:99px;border:1px solid transparent;font-size:13px;color:var(--mu);transition:all .35s}
-.pal i{width:16px;height:16px;border-radius:50%;display:block;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
-.pal:hover{color:var(--ink)}
-.pal.on{border-color:var(--ln);background:var(--card);color:var(--ink)}
+.pals{display:flex;gap:4px;margin-left:auto;align-items:center}
+.pset{font-size:10.5px;letter-spacing:.08em;color:var(--mu);margin:0 4px 0 12px;font-weight:500}
+.pset:first-child{margin-left:0}
+.pal{display:grid;place-items:center;width:30px;height:30px;padding:0;border-radius:50%;border:1.5px solid transparent;transition:border-color .3s}
+.pal i{width:18px;height:18px;border-radius:50%;display:block;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.pal:hover{border-color:var(--ln)}
+.pal.on{border-color:var(--a);background:var(--card)}
+.pname{font-weight:500;font-size:13px;color:var(--ink);margin-left:8px;white-space:nowrap}
+.fsel{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mu)}
+.fsel select{appearance:none;-webkit-appearance:none;font:inherit;font-size:13.5px;color:var(--ink);background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236A6182' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center;border:1px solid var(--ln);border-radius:99px;padding:8px 32px 8px 14px;cursor:pointer;min-height:36px}
+.fsel select:hover,.fsel select:focus-visible{border-color:var(--a);outline:none}
 .views{display:flex;border:1px solid var(--ln);border-radius:99px;padding:3px;background:var(--card)}
-.views button{padding:7px 16px;border-radius:99px;font-size:13px;color:var(--mu);transition:all .35s}
+.views button{white-space:nowrap;padding:7px 16px;border-radius:99px;font-size:13px;color:var(--mu);transition:all .35s}
 .views button.on{background:var(--a);color:#F6F3EC}
 
 /* prototype */
@@ -77,11 +84,11 @@ body.g #proto{display:none}
 body.g #gal{display:block}
 
 @media (max-width:1100px){#proto{grid-template-columns:1fr 240px}.list{display:none}}
-@media (max-width:1280px){.pal b{display:none}.pal{padding:6px}}
+@media (max-width:1380px){.pset,.fsel>span{display:none}.pname{min-width:0}}
 @media (max-width:760px){
   header{flex-wrap:wrap;gap:12px;padding:14px 16px}
   .pals{margin-left:0;order:3;width:100%;justify-content:space-between}
-  .pal{padding:6px}.pal b{display:none}
+  .pals{flex-wrap:wrap}.pname{display:none}
   .views{margin-left:auto}
   #proto{grid-template-columns:1fr;padding:0}
   .side{display:none}
@@ -93,8 +100,10 @@ body.g #gal{display:block}
 </head>
 <body>
 <header>
-  <div class="brand"><b>Sokkai</b><span>Botanical concept</span></div>
+  <div class="brand"><b>Sokkai</b></div>
   <div class="pals" id="pals"></div>
+  <label class="fsel" title="Icons"><span>Icons</span><select id="icons" aria-label="Icon style"><option value="botanical">Botanical (current)</option><option value="app">Sokkai app icon set</option></select></label>
+  <label class="fsel" title="Typography"><span>Type</span><select id="font" aria-label="Typography"><option value="jost" style="font-family:'Jost'">Jost (current)</option><option value="dmsans" style="font-family:'DM Sans'">DM Sans</option><option value="jakarta" style="font-family:'Plus Jakarta Sans'">Plus Jakarta Sans</option><option value="fraunces" style="font-family:'Figtree'">Fraunces + Figtree</option><option value="nunito" style="font-family:'Nunito'">Nunito</option></select></label>
   <div class="views"><button data-v="p" class="on">Prototype</button><button data-v="g">All screens</button></div>
 </header>
 
@@ -109,7 +118,7 @@ body.g #gal{display:block}
     <div class="ctl"><button id="prev">← Previous</button><button id="next">Next →</button></div>
     <div class="ctl"><button id="restart">Restart from splash</button></div>
     <button class="tog" id="hint"><span>Show tappable areas</span><i class="sw"></i></button>
-    <div class="note">Designed in Figma, then converted to HTML for richer interactivity. Choose a colour scheme at the top; you stay on the same screen.</div>
+    <div class="note">Designed in Figma, then converted to HTML for richer interactivity. Choose a colour scheme, icon style and typeface at the top; you stay on the same screen.</div>
   </aside>
 </main>
 
@@ -117,7 +126,7 @@ body.g #gal{display:block}
 <footer>Sokkai · Botanical concept. Designed in Figma, then converted to HTML for richer interactivity.</footer>
 
 <script>
-const D = {"pals": [{"id": "lavender", "name": "Lavender", "c": "#6B4E8F"}, {"id": "mint", "name": "Mint", "c": "#366457"}, {"id": "rose", "name": "Rose", "c": "#A03356"}, {"id": "terracotta", "name": "Terracotta", "c": "#96412C"}, {"id": "indigo", "name": "Indigo", "c": "#21218D"}], "groups": [{"name": "Start", "screens": [{"id": "Splash", "t": "Splash", "w": 390}, {"id": "Welcome", "t": "Welcome", "w": 390}, {"id": "SignUp", "t": "Create account", "w": 390}, {"id": "SignIn", "t": "Sign in", "w": 390}]}, {"name": "Setup", "screens": [{"id": "Setup1", "t": "Setup 1 \u00b7 About you", "w": 390}, {"id": "Setup2", "t": "Setup 2 \u00b7 Your cycle", "w": 390}, {"id": "Setup3", "t": "Setup 3 \u00b7 Your goals", "w": 390}, {"id": "Setup4", "t": "Setup 4 \u00b7 Your health", "w": 390}, {"id": "Setup5", "t": "Plan summary", "w": 390}, {"id": "Setup6", "t": "Choose a plan", "w": 390}]}, {"name": "Every day", "screens": [{"id": "Today", "t": "Today \u00b7 daily log", "w": 390}, {"id": "Checkin", "t": "Daily check-in", "w": 390}, {"id": "TodayDone", "t": "Today \u00b7 after check-in", "w": 390}, {"id": "Kai", "t": "Kai", "w": 390}]}, {"name": "Today \u00b7 simple", "screens": [{"id": "TodayA", "t": "Simple \u00b7 rings", "w": 390}, {"id": "TodayB", "t": "Simple \u00b7 list", "w": 390}, {"id": "TodayC", "t": "Simple \u00b7 bloom", "w": 390}]}, {"name": "Pillars", "screens": [{"id": "Move", "t": "Move", "w": 390}, {"id": "Program", "t": "Six-week program", "w": 390}, {"id": "Nourish", "t": "Nourish", "w": 390}, {"id": "Health", "t": "Health \u00b7 cycle", "w": 390}, {"id": "Calendar", "t": "Calendar and log", "w": 390}, {"id": "Profile", "t": "Settings", "w": 390}]}, {"name": "More", "screens": [{"id": "Player", "t": "Workout player", "w": 390}, {"id": "Library", "t": "Move library", "w": 390}, {"id": "MealPlan", "t": "Meal plan", "w": 390}, {"id": "Recipe", "t": "Recipe", "w": 390}, {"id": "Read", "t": "Phase read", "w": 390}, {"id": "Insights", "t": "Insights", "w": 390}, {"id": "Subscription", "t": "Subscription", "w": 390}, {"id": "Privacy", "t": "Privacy and data", "w": 390}, {"id": "Devices", "t": "Devices and apps", "w": 390}]}, {"name": "Design system", "screens": [{"id": "Brand", "t": "Brand", "w": 1180}, {"id": "Icons", "t": "Icon kit", "w": 1180}]}], "links": {"Checkin": [{"r": [22, 766, 346, 56], "to": "TodayDone"}, {"r": [22, 26, 42, 42], "to": "Today"}, {"r": [96, 312, 67, 72], "to": "Checkin"}, {"r": [163, 312, 67, 72], "to": "Checkin"}, {"r": [229, 312, 67, 72], "to": "Checkin"}, {"r": [296, 312, 67, 72], "to": "Checkin"}], "Devices": [{"r": [22, 27, 42, 42], "to": "Profile"}], "Health": [{"r": [326, 31, 42, 42], "to": "Insights"}, {"r": [290, 485, 61, 17], "to": "Read"}, {"r": [22, 632, 167, 50], "to": "Calendar"}, {"r": [199, 632, 169, 50], "to": "Calendar"}, {"r": [34, 772, 54, 38], "to": "Today"}, {"r": [101, 772, 54, 38], "to": "Move"}, {"r": [169, 765, 52, 52], "to": "Kai"}, {"r": [235, 772, 54, 38], "to": "Nourish"}], "Insights": [{"r": [22, 27, 42, 42], "to": "Health"}], "Library": [{"r": [22, 27, 42, 42], "to": "Move"}], "MealPlan": [{"r": [22, 27, 42, 42], "to": "Nourish"}, {"r": [107, 225, 198, 41], "to": "Recipe"}, {"r": [107, 297, 198, 41], "to": "Recipe"}, {"r": [107, 368, 198, 41], "to": "Recipe"}, {"r": [107, 440, 198, 41], "to": "Recipe"}], "Move": [{"r": [293, 382, 56, 56], "to": "Player"}, {"r": [328, 471, 40, 17], "to": "Library"}, {"r": [34, 772, 54, 38], "to": "Today"}, {"r": [169, 765, 52, 52], "to": "Kai"}, {"r": [235, 772, 54, 38], "to": "Nourish"}, {"r": [302, 772, 54, 38], "to": "Health"}], "Nourish": [{"r": [307, 489, 61, 17], "to": "MealPlan"}, {"r": [39, 518, 312, 58], "to": "Recipe"}, {"r": [39, 577, 312, 58], "to": "Recipe"}, {"r": [39, 636, 312, 58], "to": "Recipe"}, {"r": [34, 772, 54, 38], "to": "Today"}, {"r": [101, 772, 54, 38], "to": "Move"}, {"r": [169, 765, 52, 52], "to": "Kai"}, {"r": [302, 772, 54, 38], "to": "Health"}], "Player": [{"r": [22, 26, 42, 42], "to": "Move"}], "Privacy": [{"r": [22, 27, 42, 42], "to": "Profile"}], "Profile": [{"r": [280, 190, 70, 30], "to": "Subscription"}, {"r": [39, 380, 312, 56], "to": "Devices"}, {"r": [39, 625, 312, 56], "to": "Privacy"}, {"r": [34, 772, 54, 38], "to": "Today"}, {"r": [101, 772, 54, 38], "to": "Move"}, {"r": [169, 765, 52, 52], "to": "Kai"}, {"r": [235, 772, 54, 38], "to": "Nourish"}, {"r": [302, 772, 54, 38], "to": "Health"}], "Program": [{"r": [22, 26, 42, 42], "to": "Move"}, {"r": [22, 766, 346, 56], "to": "Player"}], "Read": [{"r": [22, 26, 42, 42], "to": "Health"}], "Recipe": [{"r": [22, 22, 42, 42], "to": "MealPlan"}], "Subscription": [{"r": [22, 27, 42, 42], "to": "Profile"}], "Today": [{"r": [37, 505, 101, 38], "to": "Checkin"}, {"r": [144, 505, 101, 38], "to": "Kai"}, {"r": [101, 772, 54, 38], "to": "Move"}, {"r": [169, 765, 52, 52], "to": "Kai"}, {"r": [235, 772, 54, 38], "to": "Nourish"}, {"r": [302, 772, 54, 38], "to": "Health"}], "Welcome": [{"r": [22, 729, 346, 56], "to": "SignUp"}], "SignUp": [{"r": [22, 588, 346, 56], "to": "Setup1"}, {"r": [22, 26, 42, 42], "to": "Welcome"}], "SignIn": [{"r": [22, 483, 346, 56], "to": "Today"}, {"r": [22, 26, 42, 42], "to": "Welcome"}], "Setup1": [{"r": [22, 754, 346, 56], "to": "Setup2"}, {"r": [22, 26, 42, 42], "to": "SignUp"}], "Setup2": [{"r": [22, 735, 346, 56], "to": "Setup3"}, {"r": [22, 26, 42, 42], "to": "Setup1"}], "Setup3": [{"r": [22, 754, 346, 56], "to": "Setup4"}, {"r": [22, 26, 42, 42], "to": "Setup2"}], "Setup4": [{"r": [22, 735, 346, 56], "to": "Setup5"}, {"r": [22, 26, 42, 42], "to": "Setup3"}], "Setup5": [{"r": [22, 735, 346, 56], "to": "Setup6"}, {"r": [22, 26, 42, 42], "to": "Setup4"}], "Setup6": [{"r": [22, 735, 346, 56], "to": "Today"}, {"r": [22, 26, 42, 42], "to": "Setup5"}], "Calendar": [{"r": [22, 762, 346, 56], "to": "Health"}, {"r": [22, 26, 42, 42], "to": "Health"}], "Kai": [{"r": [22, 26, 42, 42], "to": "Today"}], "TodayDone": [{"r": [34, 772, 54, 38], "to": "Today"}, {"r": [101, 772, 54, 38], "to": "Move"}, {"r": [169, 765, 52, 52], "to": "Kai"}, {"r": [235, 772, 54, 38], "to": "Nourish"}, {"r": [302, 772, 54, 38], "to": "Health"}], "Splash": [], "TodayA": [{"r": [101, 772, 54, 38], "to": "Move"}, {"r": [169, 765, 52, 52], "to": "Kai"}, {"r": [235, 772, 54, 38], "to": "Nourish"}, {"r": [302, 772, 54, 38], "to": "Health"}], "TodayB": [{"r": [101, 772, 54, 38], "to": "Move"}, {"r": [169, 765, 52, 52], "to": "Kai"}, {"r": [235, 772, 54, 38], "to": "Nourish"}, {"r": [302, 772, 54, 38], "to": "Health"}], "TodayC": [{"r": [101, 772, 54, 38], "to": "Move"}, {"r": [169, 765, 52, 52], "to": "Kai"}, {"r": [235, 772, 54, 38], "to": "Nourish"}, {"r": [302, 772, 54, 38], "to": "Health"}]}};
+const D = {"pals": [{"id": "lavender", "name": "Lavender", "c": "#6B4E8F", "set": "Figma"}, {"id": "mint", "name": "Mint", "c": "#366457", "set": "Figma"}, {"id": "rose", "name": "Rose", "c": "#A03356", "set": "Figma"}, {"id": "terracotta", "name": "Terracotta", "c": "#96412C", "set": "Figma"}, {"id": "indigo", "name": "Indigo", "c": "#21218D", "set": "Figma"}, {"id": "lilac", "name": "Soft lilac", "c": "#7559A0", "set": "Softer"}, {"id": "sage", "name": "Sage", "c": "#4D7768", "set": "Softer"}, {"id": "blush", "name": "Blush", "c": "#A4566F", "set": "Softer"}, {"id": "clay", "name": "Clay", "c": "#9C5D47", "set": "Softer"}, {"id": "dusk", "name": "Dusk", "c": "#4D57A3", "set": "Softer"}, {"id": "lagoon", "name": "Lagoon", "c": "#2F6F7C", "set": "New"}, {"id": "apricot", "name": "Plum and peach", "c": "#8A4566", "set": "New"}, {"id": "olive", "name": "Olive grove", "c": "#5E6B39", "set": "New"}], "groups": [{"name": "Start", "screens": [{"id": "Splash", "t": "Splash", "w": 390}, {"id": "Welcome", "t": "Welcome", "w": 390}, {"id": "SignUp", "t": "Create account", "w": 390}, {"id": "SignIn", "t": "Sign in", "w": 390}]}, {"name": "Setup", "screens": [{"id": "Setup1", "t": "Setup 1 \u00b7 About you", "w": 390}, {"id": "Setup2", "t": "Setup 2 \u00b7 Your cycle", "w": 390}, {"id": "Setup3", "t": "Setup 3 \u00b7 Your goals", "w": 390}, {"id": "Setup4", "t": "Setup 4 \u00b7 Your health", "w": 390}, {"id": "Setup5", "t": "Plan summary", "w": 390}, {"id": "Setup6", "t": "Choose a plan", "w": 390}]}, {"name": "Every day", "screens": [{"id": "Today", "t": "Home A \u00b7 Today", "w": 390}, {"id": "Week", "t": "Home B \u00b7 Your week", "w": 390}, {"id": "Checkin", "t": "Daily check-in", "w": 390}, {"id": "TodayDone", "t": "Today \u00b7 after check-in", "w": 390}, {"id": "Kai", "t": "Kai", "w": 390}]}, {"name": "Pillars", "screens": [{"id": "Move", "t": "Move", "w": 390}, {"id": "Program", "t": "Six-week program", "w": 390}, {"id": "Nourish", "t": "Nourish", "w": 390}, {"id": "Health", "t": "Health \u00b7 cycle", "w": 390}, {"id": "Calendar", "t": "Calendar and log", "w": 390}, {"id": "Profile", "t": "Settings", "w": 390}]}, {"name": "More", "screens": [{"id": "Player", "t": "Workout player", "w": 390}, {"id": "Library", "t": "Move library", "w": 390}, {"id": "MealPlan", "t": "Meal plan", "w": 390}, {"id": "Recipe", "t": "Recipe", "w": 390}, {"id": "Read", "t": "Phase read", "w": 390}, {"id": "Insights", "t": "Insights", "w": 390}, {"id": "Subscription", "t": "Subscription", "w": 390}, {"id": "Privacy", "t": "Privacy and data", "w": 390}, {"id": "Devices", "t": "Devices and apps", "w": 390}]}, {"name": "Design system", "screens": [{"id": "Brand", "t": "Brand", "w": 1180}, {"id": "Icons", "t": "Icon kit", "w": 1180}]}], "links": {"Checkin": [{"r": [326, 24, 44, 44], "to": "Today"}, {"r": [22, 92, 346, 80], "to": "Checkin"}], "Devices": [{"r": [22, 27, 42, 42], "to": "Profile"}], "Health": [{"r": [326, 31, 42, 42], "to": "Insights"}, {"r": [290, 485, 61, 17], "to": "Read"}, {"r": [22, 632, 167, 50], "to": "Calendar"}, {"r": [199, 632, 169, 50], "to": "Calendar"}, {"r": [34, 772, 54, 38], "to": "Today"}, {"r": [101, 772, 54, 38], "to": "Move"}, {"r": [169, 765, 52, 52], "to": "Kai"}, {"r": [235, 772, 54, 38], "to": "Nourish"}], "Insights": [{"r": [22, 27, 42, 42], "to": "Health"}], "Library": [{"r": [22, 27, 42, 42], "to": "Move"}], "MealPlan": [{"r": [22, 27, 42, 42], "to": "Nourish"}, {"r": [107, 225, 198, 41], "to": "Recipe"}, {"r": [107, 297, 198, 41], "to": "Recipe"}, {"r": [107, 368, 198, 41], "to": "Recipe"}, {"r": [107, 440, 198, 41], "to": "Recipe"}], "Move": [{"r": [293, 382, 56, 56], "to": "Player"}, {"r": [328, 471, 40, 17], "to": "Library"}, {"r": [34, 772, 54, 38], "to": "Today"}, {"r": [169, 765, 52, 52], "to": "Kai"}, {"r": [235, 772, 54, 38], "to": "Nourish"}, {"r": [302, 772, 54, 38], "to": "Health"}], "Nourish": [{"r": [307, 489, 61, 17], "to": "MealPlan"}, {"r": [39, 518, 312, 58], "to": "Recipe"}, {"r": [39, 577, 312, 58], "to": "Recipe"}, {"r": [39, 636, 312, 58], "to": "Recipe"}, {"r": [34, 772, 54, 38], "to": "Today"}, {"r": [101, 772, 54, 38], "to": "Move"}, {"r": [169, 765, 52, 52], "to": "Kai"}, {"r": [302, 772, 54, 38], "to": "Health"}], "Player": [{"r": [22, 26, 42, 42], "to": "Move"}], "Privacy": [{"r": [22, 27, 42, 42], "to": "Profile"}], "Profile": [{"r": [280, 190, 70, 30], "to": "Subscription"}, {"r": [39, 380, 312, 56], "to": "Devices"}, {"r": [39, 625, 312, 56], "to": "Privacy"}, {"r": [34, 772, 54, 38], "to": "Today"}, {"r": [101, 772, 54, 38], "to": "Move"}, {"r": [169, 765, 52, 52], "to": "Kai"}, {"r": [235, 772, 54, 38], "to": "Nourish"}, {"r": [302, 772, 54, 38], "to": "Health"}], "Program": [{"r": [22, 26, 42, 42], "to": "Move"}, {"r": [22, 766, 346, 56], "to": "Player"}], "Read": [{"r": [22, 26, 42, 42], "to": "Health"}], "Recipe": [{"r": [22, 22, 42, 42], "to": "MealPlan"}], "Subscription": [{"r": [22, 27, 42, 42], "to": "Profile"}], "Today": [{"r": [326, 22, 44, 44], "to": "Profile"}, {"r": [41, 415, 90, 36], "to": "Kai"}, {"r": [39, 750, 276, 56], "to": "Checkin"}, {"r": [101, 772, 54, 38], "to": "Move"}, {"r": [169, 765, 52, 52], "to": "Kai"}, {"r": [235, 772, 54, 38], "to": "Nourish"}, {"r": [302, 772, 54, 38], "to": "Health"}], "Welcome": [{"r": [22, 729, 346, 56], "to": "SignUp"}], "SignUp": [{"r": [22, 588, 346, 56], "to": "Setup1"}, {"r": [22, 26, 42, 42], "to": "Welcome"}], "SignIn": [{"r": [22, 483, 346, 56], "to": "Today"}, {"r": [22, 26, 42, 42], "to": "Welcome"}], "Setup1": [{"r": [22, 754, 346, 56], "to": "Setup2"}, {"r": [22, 26, 42, 42], "to": "SignUp"}], "Setup2": [{"r": [22, 735, 346, 56], "to": "Setup3"}, {"r": [22, 26, 42, 42], "to": "Setup1"}], "Setup3": [{"r": [22, 754, 346, 56], "to": "Setup4"}, {"r": [22, 26, 42, 42], "to": "Setup2"}], "Setup4": [{"r": [22, 735, 346, 56], "to": "Setup5"}, {"r": [22, 26, 42, 42], "to": "Setup3"}], "Setup5": [{"r": [22, 735, 346, 56], "to": "Setup6"}, {"r": [22, 26, 42, 42], "to": "Setup4"}], "Setup6": [{"r": [22, 735, 346, 56], "to": "Today"}, {"r": [22, 26, 42, 42], "to": "Setup5"}], "Calendar": [{"r": [22, 762, 346, 56], "to": "Health"}, {"r": [22, 26, 42, 42], "to": "Health"}], "Kai": [{"r": [22, 26, 42, 42], "to": "Today"}], "TodayDone": [{"r": [326, 22, 44, 44], "to": "Profile"}, {"r": [41, 423, 90, 36], "to": "Kai"}, {"r": [101, 772, 54, 38], "to": "Move"}, {"r": [169, 765, 52, 52], "to": "Kai"}, {"r": [235, 772, 54, 38], "to": "Nourish"}, {"r": [302, 772, 54, 38], "to": "Health"}], "Splash": [], "Week": [{"r": [326, 22, 44, 44], "to": "Profile"}, {"r": [142, 296, 214, 52], "to": "Checkin"}, {"r": [101, 772, 54, 38], "to": "Move"}, {"r": [169, 765, 52, 52], "to": "Kai"}, {"r": [235, 772, 54, 38], "to": "Nourish"}, {"r": [302, 772, 54, 38], "to": "Health"}]}};
 const order = D.groups.flatMap(g => g.screens.map(s => ({...s, g: g.name})));
 const byId = Object.fromEntries(order.map(s => [s.id, s]));
 let pal = 'lavender', cur = 'Splash', view = 'p', hint = false, splashT = null;
@@ -129,23 +138,38 @@ function readHash(){
   view = v === 'all' ? 'g' : 'p';
 }
 function writeHash(){ history.replaceState(null, '', `#/${pal}/${cur}${view === 'g' ? '/all' : ''}`); }
-const src = id => `screens/${id}-${pal}.html`;
+const FONTS = {"jost": {"name": "Jost (current)", "body": "Jost"}, "dmsans": {"name": "DM Sans", "body": "DM Sans"}, "jakarta": {"name": "Plus Jakarta Sans", "body": "Plus Jakarta Sans"}, "fraunces": {"name": "Fraunces + Figtree", "body": "Figtree"}, "nunito": {"name": "Nunito", "body": "Nunito"}};
+let font = 'jost';
+try { const k = localStorage.getItem('sokkai-font'); if (FONTS[k]) font = k; } catch (e) {}
+let icons = 'botanical';
+try { if (localStorage.getItem('sokkai-icons') === 'app') icons = 'app'; } catch (e) {}
+const src = id => { const q = []; if (font !== 'jost') q.push('font=' + font); if (icons !== 'botanical') q.push('icons=' + icons); return `screens/${id}-${pal}.html` + (q.length ? '?' + q.join('&') : ''); };
 
 // header
 const palsEl = document.getElementById('pals');
+let lastSet = null;
 D.pals.forEach(p => {
+  if (p.set !== lastSet) { lastSet = p.set; const g = document.createElement('span'); g.className = 'pset'; g.textContent = p.set; palsEl.appendChild(g); }
   const b = document.createElement('button');
   b.className = 'pal'; b.dataset.p = p.id;
-  b.innerHTML = `<i style="background:${p.c}"></i><b style="font-weight:400">${p.name}</b>`;
-  b.title = p.name;
+  b.innerHTML = `<i style="background:${p.c}"></i>`;
+  b.title = p.name; b.setAttribute('aria-label', p.name + ' theme');
   b.onclick = () => { pal = p.id; applyPal(); show(cur, true); if (view === 'g') buildGallery(); writeHash(); };
   palsEl.appendChild(b);
 });
+const palName = document.createElement('b'); palName.className = 'pname'; palsEl.appendChild(palName);
 function applyPal(){
   const p = D.pals.find(x => x.id === pal);
   document.documentElement.style.setProperty('--a', p.c);
   palsEl.querySelectorAll('.pal').forEach(b => b.classList.toggle('on', b.dataset.p === pal));
+  palName.textContent = p.name;
 }
+const fontEl = document.getElementById('font');
+function applyFont(){ fontEl.value = font; fontEl.style.fontFamily = `'${FONTS[font].body}', system-ui, sans-serif`; }
+const iconsEl = document.getElementById('icons');
+iconsEl.value = icons;
+iconsEl.onchange = () => { icons = iconsEl.value; try { localStorage.setItem('sokkai-icons', icons); } catch (e) {} if (view === 'g') buildGallery(); else show(cur, true); };
+fontEl.onchange = () => { font = fontEl.value; try { localStorage.setItem('sokkai-font', font); } catch (e) {} applyFont(); updSide(); if (view === 'g') buildGallery(); else show(cur, true); };
 document.querySelectorAll('.views button').forEach(b => b.onclick = () => setView(b.dataset.v));
 function setView(v){
   view = v;
@@ -184,7 +208,7 @@ function show(id, instant){
   fit();
   listEl.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.s === id));
   const on = listEl.querySelector('button.on'); on && on.scrollIntoView({block: 'nearest', behavior: 'smooth'});
-  document.getElementById('grp').textContent = s.g + ' · ' + D.pals.find(x => x.id === pal).name;
+  updSide();
   document.getElementById('ttl').textContent = s.t;
   drawHot();
   const old = [...scr.querySelectorAll('iframe')];
@@ -197,6 +221,7 @@ function show(id, instant){
   clearTimeout(splashT);
   if (id === 'Splash') splashT = setTimeout(() => cur === 'Splash' && view === 'p' && show('Welcome'), 3200);
 }
+function updSide(){ const s = byId[cur]; document.getElementById('grp').textContent = s.g + ' · ' + D.pals.find(x => x.id === pal).name + ' · ' + FONTS[font].name.replace(' (current)', ''); }
 function drawHot(){
   hot.innerHTML = '';
   (D.links[cur] || []).forEach(l => {
@@ -244,7 +269,7 @@ function buildGallery(){
 }
 
 window.addEventListener('hashchange', () => { readHash(); applyPal(); if (view === 'g') setView('g'); else { document.body.classList.remove('g'); show(cur, true); } });
-readHash(); applyPal();
+readHash(); applyPal(); applyFont();
 if (view === 'g') setView('g'); else show(cur, true);
 </script>
 </body>
