@@ -1,13 +1,14 @@
 # Sokkai · Design reconsidered
 
-Interactive prototype of the Sokkai app, with 13 colour themes, 5 type options and 2 icon sets.
+Interactive prototype of the Sokkai app, with 13 colour themes, 10 type options and 2 icon sets.
 
 Open `index.html` to tap through the app inside a phone frame, or switch to "All screens" to see every screen grouped by flow. Switching theme, type or icons keeps you on the same screen, and your choices are remembered.
 
 ## What's in this version
 
 - **Colour themes (13):** the five Figma themes (Lavender, Mint, Rose, Terracotta, Indigo), five softer versions (Soft lilac, Sage, Blush, Clay, Dusk) and three new directions (Lagoon, Plum and peach, Olive grove)
-- **Type options (5):** Jost (current), DM Sans, Plus Jakarta Sans, Fraunces + Figtree and Nunito
+- **Type options (10):** Jost (current), DM Sans, Plus Jakarta Sans, Fraunces + Figtree, Nunito, SF Pro, Roboto, Inter, Open Sans and Noto Sans. SF Pro is not on Google Fonts, so it only shows on Apple devices and falls back to the system font elsewhere
+- **App colour setting:** Rose is the default theme. The Settings screen has an App colour row where the user can switch between Rose, Lavender and Sage
 - **Icons switch:** the botanical icon set or the Sokkai app icon set
 - **Home A · Today:** the client's agreed Today page, with Mood, Move and Nourish cards, plus the after-check-in state and the full daily check-in
 - **Home B · Your week:** a week view with a day strip, Kai score and "For you today"
