@@ -12,6 +12,7 @@ Open `index.html` to tap through the app inside a phone frame, or switch to "All
 - **Logo:** two-layer bubble (lighter back blob, rounder front shape, same-colour dot) with a dark wordmark. Used on splash, welcome, Health centre, setup markers, loaders, Subscription and the Brand page app icon. The splash screen has a plain white background
 - **Icons switch:** the botanical icon set or the Sokkai app icon set
 - **Home A · Today:** the client's agreed Today page, with Mood, Move and Nourish cards, plus the after-check-in state and the full daily check-in
+- **Move, Nourish and Health:** the client's agreed pages, rebuilt in the botanical design system (Jost light headlines, outlined cards, accent hero cards, pill buttons), with logging, skipping, water, recipe filters, the cycle ring, calendar and an Insights tab
 - **Home B · Your week:** a week view with a day strip, Kai score and "For you today"
 - **Bottom bar and Kai:** the client's Move, Nourish and Health icons, the leaf Today icon from the Icon kit, and the client's Kai blob
 - **Logos:** the Sokkai bubble logo on the splash, Welcome, Health cycle and Brand page; the flower stays in the corner of Sign in and Create account
